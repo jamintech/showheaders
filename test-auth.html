@@ -1,0 +1,28 @@
+<html>
+<head>
+    <title>Authorization Header Test</title>
+</head>
+<body>
+    <h2>Test Authorization Header</h2>
+    <button onclick="testAuth()">Send Request with Authorization Header</button>
+    <div id="result"></div>
+
+    <script>
+    function testAuth() {
+        fetch('/headers.php?format=json', {
+            headers: {
+                'Authorization': 'Bearer test-token-12345'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('result').innerHTML = 
+                '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        })
+        .catch(error => {
+            document.getElementById('result').innerHTML = 'Error: ' + error;
+        });
+    }
+    </script>
+</body>
+</html>

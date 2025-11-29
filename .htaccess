@@ -1,0 +1,26 @@
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the "ea-php81" package as the default "PHP" programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php81 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
+# Security Headers - Compatible version for shared hosting
+<IfModule mod_headers.c>
+    # Prevent MIME type sniffing attacks
+    Header set X-Content-Type-Options "nosniff"
+    
+    # Control referrer information sent to other sites
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Force HTTPS connections (1 year)
+    Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    
+    # Additional security headers
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Remove server signature information (if supported)
+    Header unset Server
+    Header unset X-Powered-By
+</IfModule>
